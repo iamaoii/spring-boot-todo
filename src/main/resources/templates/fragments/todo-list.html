@@ -1,0 +1,35 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <!-- Combined fragment that includes both todo-list and task-count for OOB swap -->
+    <div th:fragment="todo-list-with-count">
+        <div id="todo-list" class="todo-list">
+            <div th:if="${#lists.isEmpty(todos)}" class="empty-state">
+                <p>No tasks yet. Add one to get started.</p>
+            </div>
+
+            <div th:each="todo : ${todos}">
+                <th:block th:replace="~{fragments/todo-item :: todo-item}" />
+            </div>
+        </div>
+
+        <!-- Out-of-band swap to update task count -->
+        <p id="task-count" hx-swap-oob="true" class="task-count"
+            th:text="'You have ' + ${#lists.size(todos)} + ' task(s)'">You have 0 task(s)</p>
+    </div>
+
+    <!-- Simple todo-list fragment (inner content only) -->
+    <div th:fragment="todo-list" class="todo-list">
+        <div th:if="${#lists.isEmpty(todos)}" class="empty-state">
+            <p>No tasks yet. Add one to get started.</p>
+        </div>
+
+        <div th:each="todo : ${todos}">
+            <th:block th:replace="~{fragments/todo-item :: todo-item}" />
+        </div>
+    </div>
+
+</body>
+
+</html>

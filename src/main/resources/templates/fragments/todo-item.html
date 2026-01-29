@@ -1,0 +1,50 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <div th:fragment="todo-item" class="todo-item" th:classappend="${todo.completed} ? 'completed' : ''"
+        th:id="'todo-' + ${todo.id}">
+
+        <!-- Checkbox -->
+        <div class="checkbox-wrapper">
+            <button th:class="${todo.completed} ? 'btn-toggle checked' : 'btn-toggle'"
+                th:hx-put="@{/todos/{id}/toggle(id=${todo.id})}" hx-target="closest .todo-item" hx-swap="outerHTML">
+                <span class="check-icon">&#10003;</span>
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="todo-content">
+            <div class="todo-title-row">
+                <span class="todo-title" th:text="${todo.title}">Task Title</span>
+                <span class="priority-badge" th:classappend="'priority-' + ${todo.priority.name().toLowerCase()}"
+                    th:text="${todo.priority.name()}">MEDIUM</span>
+            </div>
+            <span class="todo-description" th:if="${todo.description != null and !todo.description.isEmpty()}"
+                th:text="${todo.description}">Description</span>
+            <span class="todo-due-date" th:if="${todo.dueDate != null}"
+                th:text="'Due ' + ${#temporals.format(todo.dueDate, 'd MMM yyyy')}">Due 15 Aug 2023</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="todo-actions">
+            <button class="btn-icon" th:hx-get="@{/todos/{id}/edit(id=${todo.id})}" hx-target="closest .todo-item"
+                hx-swap="outerHTML" title="Edit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+                </svg>
+            </button>
+
+            <button class="btn-icon btn-delete" th:hx-delete="@{/todos/{id}(id=${todo.id})}"
+                hx-target=".todo-list-section" hx-swap="innerHTML" hx-confirm="Delete this task?" title="Delete">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+</body>
+
+</html>
