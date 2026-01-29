@@ -124,12 +124,13 @@ The H2 database console is available at: **http://localhost:8080/h2-console**
 
 ## 🎨 Screenshots
 
-| Feature | Description |
-|---------|-------------|
-| Main View | Clean, minimalist light theme with task list |
-| Add Task Modal | Modal form to create new tasks with title, description, priority, and deadline |
-| Toggle Complete | Strikethrough effect and faded styling for completed items |
-| Edit Mode | Inline editing with save/cancel buttons |
+| Main View | Add Task Modal |
+|:---:|:---:|
+| ![Main View](docs/screenshots/main-view.png)<br>Clean, minimalist light theme with task list | ![Add Task Modal](docs/screenshots/add-task-modal.png)<br>Modal form to create new tasks |
+
+| Toggle Complete | Edit Mode |
+|:---:|:---:|
+| ![Toggle Complete](docs/screenshots/toggle-complete.png)<br>Strikethrough effect for completed items | ![Edit Mode](docs/screenshots/edit-mode.png)<br>Inline editing with save/cancel buttons |
 
 ## 📝 API Endpoints
 
